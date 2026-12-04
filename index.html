@@ -3,554 +3,284 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- <title>AMLRD · product designer who can code</title> -->
-  <title>Andrei Polunin · Data Engineer</title>
-  <!-- <meta name="description" content="Эндрю (amlrd) — продуктовый дизайнер, который умеет в код. Делаю веб-продукты на заказ, развиваю Netwrk и ухожу в data engineering." /> -->
-  <meta name="description" content="Junior Data Engineer с продуктовым бэкграундом. Строю пайплайны и витрины на Python, SQL и PostgreSQL. Ищу позицию или стажировку в продуктовой команде." />
-
-  <!-- Превью ссылки в Telegram / VK / LinkedIn. Без этих тегов мессенджер
-       собирает карточку сам из <title> и description. -->
+  <meta name="theme-color" content="#f7f5f2" />
+  <title>Andrei Polunin · Data Engineer with a Product Mind</title>
+  <meta name="description" content="Personal website of Andrei Polunin (amlrd): data engineering projects, digital products, interface design and product analysis. Selected work and ways to collaborate." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://amlrd.tech/" />
   <meta property="og:site_name" content="amlrd.tech" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="Andrey Polunin · Data Engineer" />
-  <meta property="og:description" content="Строю пайплайны и витрины на Python, SQL и PostgreSQL. Ищу позицию Junior DE или стажировку в продуктовой команде." />
+  <meta property="og:title" content="Andrei Polunin · amlrd" />
+  <meta property="og:description" content="I build data pipelines, develop my own products and design interfaces. I help teams assess ideas, prepare products for launch and identify the data they need." />
   <meta name="twitter:card" content="summary" />
-  <!-- TODO: картинка превью 1200×630. Положи файл в репозиторий и раскомментируй,
-       ссылка обязательно абсолютная:
-  <meta property="og:image" content="https://amlrd.tech/og.png" />
-  <meta name="twitter:card" content="summary_large_image" /> -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Space Grotesk and Doto have no Cyrillic glyphs — Manrope carries the
-       Russian text so it doesn't fall through to whatever the OS ships. -->
-  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- reveals start at opacity:0 and JS turns them on — if JS never runs,
-       everything below the fold would stay invisible. This undoes that. -->
-  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#work">К работам</a>
-
-  <!-- ───────────────────────── NAV ───────────────────────── -->
+  <a class="skip-link" href="#main">К содержанию</a>
   <header class="nav" id="top">
     <div class="wrap nav__inner">
       <a class="wordmark" href="#top" aria-label="AMLRD, наверх">AMLRD</a>
       <nav class="nav__links" aria-label="Основная навигация">
-        <a href="#work">Работы</a>
-        <a href="#stack">Стек</a>
-        <a class="nav__gh" href="https://github.com/withapoll" target="_blank" rel="noopener">GitHub</a>
-        <a class="nav__cta" href="https://t.me/amlrds" target="_blank" rel="noopener">
-          <span class="dot" aria-hidden="true"></span>Связаться
-        </a>
+        <a href="#projects">Проекты</a>
+        <a href="#services">Работа со мной</a>
+        <a href="#cases">Кейсы</a>
+        <a class="nav__cta" href="https://t.me/amlrds" target="_blank" rel="noopener">Связаться</a>
       </nav>
+      <details class="mobile-nav">
+        <summary>Меню<span class="disclosure-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Мобильная навигация">
+          <a href="#projects">Проекты</a>
+          <a href="#services">Работа со мной</a>
+          <a href="#cases">Кейсы</a>
+          <a href="#contact">Связаться</a>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <main>
-    <!-- ───────────────────────── HERO ───────────────────────── -->
+  <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="hero__eyebrow reveal">
-        <!-- <span class="tilde" aria-hidden="true">~</span> привет, я Эндрю<span class="muted">, digital</span> -->
-        <span class="tilde" aria-hidden="true">~</span> привет, я Эндрю<span class="muted">, </span> 
-      </p>
-      <h1 class="hero__title reveal" id="hero-title">
-        <!-- <span class="line">product designer</span>
-        <span class="line">who <em>can code</em></span> -->
-        <!-- Артикль вынес из <em>: на ноутбуках строка переносится, и «a» повисала
-             одинокой оранжевой буквой после «with». Твой вариант:
-        <span class="line">data engineer </span>
-        <span class="line"> with <em>a product mind</em></span> -->
-        <span class="line">data engineer</span>
-        <span class="line">with a <em>product mind</em></span>
-      </h1>
-      <!-- <p class="hero__lead reveal">
-        Придумываю продукты и довожу до релиза: от первых скетчей до кода
-        в проде. Сейчас строю аналитический слой для своего проекта
-        и ухожу в data engineering.
-      </p> -->
-      <p class="hero__lead reveal">
-        Шёл от того, как данные показывают, к тому, откуда они берутся.
-        Строю пайплайны и витрины на Python, SQL и PostgreSQL, а дизайн и фронтенд помогают понимать,
-        зачем эти данные продукту.
-      </p>
-
-      <!-- <div class="hero__actions reveal">
-        <a class="btn btn--primary" href="https://t.me/amlrds" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn btn--ghost" href="#work">Смотреть работы</a>
-      </div> -->
-      <div class="hero__actions reveal">
-        <a class="btn btn--primary" href="https://t.me/amlrds" target="_blank" rel="noopener">Написать в Telegram</a>
-        <!-- TODO: подставь в href ссылку на PDF резюме (сейчас заглушка "#").
-             Если файл лежит в этом же репозитории, добавь атрибут download. -->
-        <a class="btn btn--ghost" href="#" data-todo="resume">Скачать резюме</a>
-        <a class="btn btn--ghost" href="#work">Смотреть работы</a>
+      <p class="hero__eyebrow"><span aria-hidden="true">~</span> привет, я Эндрю <span class="hero__alias">· amlrd</span></p>
+      <h1 class="hero__title" id="hero-title" lang="en"><span>data engineer</span><span>with a <em>product mind</em></span></h1>
+      <p class="hero__lead">Строю пайплайны, развиваю свои продукты и проектирую интерфейсы. Помогаю командам разбирать идеи, готовить продукты к запуску и определять, какие данные им нужны.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">Смотреть проекты</a>
+        <a class="btn btn--ghost" href="https://t.me/amlrds" target="_blank" rel="noopener">Обсудить задачу</a>
       </div>
-
-      <ul class="hero__socials reveal" aria-label="Профили">
-        <li><a class="is-key" href="https://github.com/withapoll" target="_blank" rel="noopener">GitHub<span class="is-key__note">код и пет-проекты</span></a></li>
-        <li><a href="https://www.linkedin.com/in/withapoll/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:drew7@vk.com">drew7@vk.com</a></li>
-        <!-- Dprofile переехал в блок «Раньше: продукт и дизайн» -->
-        <!-- <li><a href="https://dprofile.ru/amlrd" target="_blank" rel="noopener">Dprofile</a></li> -->
-        <!-- <li><a href="https://instagram.com/withapoll" target="_blank" rel="noopener">Instagram</a></li> -->
+      <ul class="hero__socials" aria-label="Профили">
+        <li><a href="https://github.com/withapoll" target="_blank" rel="noopener">GitHub<span>код и DE-проекты</span></a></li>
+        <li><a href="https://dprofile.ru/amlrd" target="_blank" rel="noopener">Dprofile<span>дизайн</span></a></li>
+        <li><a href="https://t.me/amlrds" target="_blank" rel="noopener">Telegram<span>связь</span></a></li>
       </ul>
     </section>
 
-    <!-- ─────────────────────── SPEC STRIP ─────────────────────── -->
-    <section class="spec wrap" aria-label="Краткая справка">
-      <dl class="spec__grid">
-        <div class="spec__item reveal">
-          <dt>Роль</dt>
-          <!-- <dd>Product Designer<br />+ Web Dev</dd> -->
-           <dd>Junior Data Engineer</dd>
-        </div>
-        <div class="spec__item reveal">
-          <dt>Город</dt>
-          <dd>Москва</dd>
-        </div>
-        <div class="spec__item reveal">
-          <dt>Статус</dt>
-          <!-- <dd><span class="status"><span class="dot dot--live" aria-hidden="true"></span>Открыт к дизайн- и веб-заказам</span></dd> -->
-           <dd><span class="status"><span class="dot dot--live" aria-hidden="true"></span>Ищу позицию Junior DE или стажировку в продуктовой команде</span></dd>
-        </div>
-        <div class="spec__item spec__item--wide reveal">
-          <dt>Фокус</dt>
-          <!-- <dd>Data Engineering:<br />строю аналитический контур Netwrk</dd> -->
-           <dd>Пайплайны, хранилища, качество данных</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- ───────────────────────── NOW ───────────────────────── -->
     <section class="now wrap" aria-labelledby="now-title">
-      <h2 class="now__label" id="now-title">
-        <span class="dot dot--live" aria-hidden="true"></span>Сейчас
-      </h2>
-      <div class="now__body">
-        <!-- <p class="now__p reveal">
-          Делаю <strong>Netwrk</strong>: платформу нетворкинга для IT-митапов.
-          Придумал продукт, собрал команду, вошли в топ-20 предакселератора.
-          Отвечаю за продукт, дизайн и слой данных.
-        </p>
-        <p class="now__p reveal">
-          Параллельно создаю проекты: ЦБ ETL (готов), Рынок data-вакансий (в работе: dbt, Airflow) <a href="https://github.com/withapoll" target="_blank" rel="noopener">на GitHub</a>.
-        </p> -->
-        <ol class="now__list">
-          <li class="now__item reveal">
-            <p class="now__name">
-              <a href="https://github.com/withapoll/CBR-ETL" target="_blank" rel="noopener">ЦБ ETL</a>
-              <span class="tag tag--done">готов</span>
-            </p>
-            <p class="now__text">
-              Batch-ETL курсов валют ЦБ РФ на Python и PostgreSQL:
-              идемпотентная загрузка, бэкфилл, проверки качества.
-            </p>
-          </li>
-          <li class="now__item reveal">
-            <p class="now__name">
-              <a href="https://github.com/withapoll/vacancies-market" target="_blank" rel="noopener">Рынок data-вакансий</a>
-              <span class="tag tag--wip">в работе</span>
-            </p>
-            <p class="now__text">
-              Ежедневные снапшоты вакансий из нескольких источников.
-              На этом проекте осваиваю dbt и Airflow.
-            </p>
-          </li>
-          <li class="now__item reveal">
-            <p class="now__name">
-              <a href="https://t.me/netwrkapp" target="_blank" rel="noopener">Netwrk</a>
-              <span class="tag">продукт</span>
-            </p>
-            <p class="now__text">
-              Платформа нетворкинга для IT-митапов, топ-20 предакселератора.
-              Отвечаю за модель данных и продукт.
-            </p>
-          </li>
-        </ol>
-      </div>
+      <h2 class="now__label" id="now-title"><span class="status-dot" aria-hidden="true"></span>Сейчас</h2>
+      <p>Сейчас больше всего времени уделяю <strong>Data Engineering</strong>. Параллельно развиваю Netwrk, учусь на бизнес-аналитика и участвую в «Я в деле» как наставник. Беру задачи на дизайн и продуктовые разборы; разработку обсуждаю отдельно.</p>
     </section>
 
-    <!-- ───────────────────────── WORK ───────────────────────── -->
-    <section class="work wrap" id="work" aria-labelledby="work-title">
-      <div class="section-head reveal">
-        <span class="section-index" aria-hidden="true">01</span>
-        <!-- <h2 class="section-title" id="work-title">Лента</h2> -->
-        <h2 class="section-title" id="work-title">Данные</h2>
-        <!-- <p class="section-sub">Проекты, статьи и то, над чем работаю прямо сейчас / работал раньше.</p> -->
-        <p class="section-sub">Пайплайны, витрины и модели данных: что уже работает и что в работе.</p>
-      </div>
-
-      <!-- Табы-фильтр («Всё / Недавно / Статьи / Проекты») переехали ниже,
-           в блок «Раньше», и там закомментированы. -->
-
-      <!-- ───────────── ЦБ ETL: задача → схема → три решения → GitHub ───────────── -->
-      <article class="case reveal" aria-labelledby="case-cbr-title">
-        <div class="case__top">
-          <a class="case__media" href="https://github.com/withapoll/CBR-ETL" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <!-- ЗАГЛУШКА (случайное фото по теме). Сюда просится твоя схема пайплайна. -->
-            <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=960&h=720&q=70" alt="" loading="lazy" width="960" height="720" />
-          </a>
-          <div class="case__body">
-            <p class="case__meta">
-              <span class="tag tag--done">готов</span>
-              <span>2026</span>
-              <span>Python · PostgreSQL · Docker</span>
-            </p>
-            <h3 class="case__title" id="case-cbr-title">ЦБ ETL</h3>
-            <p class="case__task">
-              <span class="case__label">Задача</span>
-              Каждый день забирать курсы валют ЦБ РФ, хранить историю и считать
-              по ней витрины. Так, чтобы повторный запуск и догрузка прошлых
-              дней ничего не ломали.
-            </p>
-            <p class="case__note">
-              Тесты на pytest. CI в GitHub Actions поднимает PostgreSQL
-              и прогоняет их на каждый push.
-            </p>
-            <a class="btn btn--ghost case__cta" href="https://github.com/withapoll/CBR-ETL" target="_blank" rel="noopener">Код на GitHub</a>
-          </div>
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-head"><h2 id="projects-title">Свои проекты</h2><p>То, что делаю из собственного интереса: от платформы для IT-мероприятий до проектов с данными.</p></div>
+      <article class="product">
+        <div class="product__body">
+          <p class="product__status">В разработке</p>
+          <h3 class="product__title" lang="en">Netwrk</h3>
+          <p class="meta product__role">Продукт · UX/UI · Frontend</p>
+          <p class="product__lead">Делаем платформу для людей и команд вокруг IT-мероприятий.</p>
+          <p class="product__note">Идея выросла из моего опыта и разговоров с участниками и организаторами.</p>
+          <p class="product__launch">Лендинг скоро</p>
         </div>
-
-        <ol class="pipe" aria-label="Схема пайплайна">
-          <li class="pipe__step"><span class="pipe__stage">Источник</span><span class="pipe__what">API ЦБ РФ</span></li>
-          <li class="pipe__step"><span class="pipe__stage">Raw</span><span class="pipe__what">raw_rates, JSONB как пришло</span></li>
-          <li class="pipe__step"><span class="pipe__stage">Core</span><span class="pipe__what">rates, строка на дату и валюту</span></li>
-          <li class="pipe__step"><span class="pipe__stage">Витрины</span><span class="pipe__what">изменение за день, среднее за 7 дней, волатильность</span></li>
-          <li class="pipe__step"><span class="pipe__stage">Проверки</span><span class="pipe__what">6 SQL-проверок, итог в dq_log</span></li>
-        </ol>
-
-        <ol class="case__decisions">
-          <li>
-            <h4>Идемпотентность</h4>
-            <p>
-              Upsert по ключу «дата + валюта»: повторный запуск обновляет
-              строки, а не плодит дубли. Сырой ответ и разобранные строки пишу
-              одной транзакцией.
-            </p>
-          </li>
-          <li>
-            <h4>Бэкфилл</h4>
-            <p>
-              Флаг <code>--backfill N</code> догружает последние N дней.
-              Упавшая дата не останавливает остальные, но процесс вернёт
-              код 1, чтобы планировщик это увидел.
-            </p>
-          </li>
-          <li>
-            <h4>Проверки качества</h4>
-            <p>
-              После каждой загрузки: свежесть, пропуски публикаций, скачки
-              курса, смена номинала. Проверка уровня error завершает запуск
-              с ошибкой.
-            </p>
-          </li>
-        </ol>
+        <div class="product__media"><img src="assets/work/netwrk.webp" alt="Дизайн интерфейсов Netwrk" width="1000" height="811" loading="lazy" /></div>
       </article>
+      <div class="subsection-head"><h3>Проекты с данными</h3><p>Задачи, решения и текущее состояние. Технические подробности можно раскрыть у каждого проекта.</p></div>
 
-      <!-- Замени карточки на реальные проекты: title / meta / href / img -->
-      <!-- <ul class="grid" id="work-grid"> -->
-      <ul class="grid grid--trio">
-        <li class="card reveal" data-type="data">
-          <a class="card__link" href="https://github.com/withapoll/vacancies-market" target="_blank" rel="noopener" aria-label="Проект: Рынок data-вакансий">
-            <div class="card__media">
-              <!-- ЗАГЛУШКА (случайное фото по теме) -->
-              <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=960&h=720&q=70" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Рынок data-вакансий</h3>
-              <p class="card__meta"><span class="tag tag--wip">в работе</span><span>2026</span><span>dbt · Airflow</span></p>
-              <p class="card__note">
-                Ежедневные снапшоты вакансий из нескольких источников:
-                сведение схем, сопоставление компаний и навыков, жизненный
-                цикл вакансий.
-              </p>
-              <ol class="card__plan" aria-label="План">
-                <li class="is-done">Raw-слой и окружение в Docker</li>
-                <li>Ежедневные снапшоты из источников</li>
-                <li>Сведение схем, компании и навыки на dbt</li>
-                <li>Оркестрация в Airflow</li>
-              </ol>
-            </div>
-          </a>
-        </li>
-              <!-- ───────────────────────── projects ───────────────────────── -->
-        <li class="card reveal" data-type="projects">
-          <a class="card__link" href="https://t.me/netwrkapp" target="_blank" rel="noopener" aria-label="Netwrk — написать про проект">
-            <div class="card__media">
-              <img src="https://cdn.dprofile.ru/public/1585/142612/2e015b4eae0a3caa474dfe1fbf1d1acf49dd1b91.png" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Netwrk</h3>
-              <!-- <p class="card__meta"><span>2026</span><span>Продукт · Дизайн · Данные</span></p> -->
-              <p class="card__meta"><span>2026</span><span>Модель данных · Продукт · Аналитика</span></p>
-              <p class="card__note">
-                Платформа нетворкинга для IT-ивентов. Бэкенд на стороне
-                коллеги. Топ-20 предакселератора.
-              </p>
-            </div>
-          </a>
-        </li>
-        <!-- Карточка .Calendar переехала без изменений в блок «Раньше» ниже. -->
-        <li class="card reveal" data-type="projects">
-          <a class="card__link" href="https://github.com/withapoll/doubleB-CRM" aria-label="Проект: crm-платформа">
-            <div class="card__media">
-              <!-- ЗАГЛУШКА (случайное фото по теме). Старая картинка ниже: её подписанная
-                   ссылка истекла 23.07.2026 и больше не открывается. -->
-              <img src="https://images.unsplash.com/photo-1777372307561-38fbe6a2eb02?auto=format&fit=crop&w=960&h=720&q=70" alt="" loading="lazy" width="720" height="540" />
-              <!-- <img src="https://user-images.githubusercontent.com/59768263/297371052-24a85b3d-488e-4bcf-99a4-22fba70d955e.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3ODQ4MzAxMDgsIm5iZiI6MTc4NDgyOTgwOCwicGF0aCI6Ii81OTc2ODI2My8yOTczNzEwNTItMjRhODViM2QtNDg4ZS00YmNmLTk5YTQtMjJmYmE3MGQ5NTVlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA3MjMlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNzIzVDE4MDMyOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA5ZDdhNTZjMmMzNzg1ZjAwZWYwMTk0ZTg0NmExY2Y0ZTZiYzQ4MTA4ZTVjNzU5OTRkZmNmYzU0MmNjMjJjODImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.rkrM3wC3w9Rni4_a6tg7a3GhJT-WizgmFSZLfMlmTiA" alt="" loading="lazy" width="720" height="540" /> -->
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">CRM для DoubleB</h3>
-              <!-- <p class="card__meta"><span>2025</span><span>Vue · Supabase</span></p> -->
-              <p class="card__meta"><span>2025</span><span>Реляционная схема БД · PostgreSQL · Vue</span></p>
-              <p class="card__note">
-                Веб-приложение для управления заказами. Задеплоено.
-              </p>
-            </div>
-          </a>
-        </li>
+      <div class="data-projects">
+        <article class="data-project" aria-labelledby="cbr-title">
+          <div class="data-project__intro">
+            <div><p class="meta">Python · PostgreSQL · Docker</p><h4 id="cbr-title">ЦБ ETL</h4></div>
+            <p>Batch-ETL курсов валют ЦБ РФ: загрузка истории, аналитические витрины и проверки качества. Повторные запуски и догрузка прошлых дат предусмотрены.</p>
+            <span class="tag tag--done">Готов</span>
+          </div>
+          <div class="data-project__actions">
+            <details class="disclosure data-project__details">
+              <summary><span class="when-closed">Как устроен проект</span><span class="when-open">Свернуть разбор</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+              <div class="disclosure__body">
+                <p class="detail-lead">Каждый день забирать курсы валют, хранить историю и рассчитывать витрины. Повторный запуск должен обновлять данные без дублей, а пропущенные даты должны догружаться отдельно.</p>
+                <ol class="pipeline" aria-label="Путь данных">
+                  <li><span>Источник</span><strong>API ЦБ РФ</strong></li>
+                  <li><span>Raw</span><strong>Сырой ответ в JSONB</strong></li>
+                  <li><span>Core</span><strong>Курсы по датам и валютам</strong></li>
+                  <li><span>Витрины</span><strong>Изменения и средние</strong></li>
+                  <li><span>Качество</span><strong>Проверки и dq_log</strong></li>
+                </ol>
+                <div class="decisions">
+                  <div><h5>Идемпотентность</h5><p>Upsert по ключу «дата + валюта» позволяет повторять загрузку без дублей. Сырой ответ и разобранные строки записываются одной транзакцией.</p></div>
+                  <div><h5>Бэкфилл</h5><p>Флаг <code>--backfill N</code> догружает последние N дней. Ошибка на одной дате не останавливает остальные, но запуск возвращает код ошибки.</p></div>
+                  <div><h5>Качество данных</h5><p>Проверки свежести, пропусков, скачков курса и изменения номинала. Результаты сохраняются в <code>dq_log</code>; критическая ошибка делает запуск неуспешным.</p></div>
+                </div>
+                <p class="detail-note">Тесты на pytest. GitHub Actions поднимает PostgreSQL и запускает их при каждом push.</p>
+              </div>
+            </details>
+            <a class="text-link data-project__repo" href="https://github.com/withapoll/CBR-ETL" target="_blank" rel="noopener" aria-label="Код ЦБ ETL на GitHub">Код на GitHub</a>
+          </div>
+        </article>
 
-        <!-- CCDP (CoffeeChain Data Platform) закреплён у тебя на GitHub, но в плане правок
-             его не было, а в roadmap пока закрыт один пункт. Карточка готова,
-             раскомментируй, когда решишь показывать:
-        <li class="card reveal" data-type="data">
-          <a class="card__link" href="https://github.com/withapoll/CCDP" target="_blank" rel="noopener" aria-label="Проект: CoffeeChain Data Platform">
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1788404804977-517ab54bd930?auto=format&fit=crop&w=960&h=720&q=70" alt="" loading="lazy" width="720" height="540" />
+        <article class="data-project" aria-labelledby="vacancies-title">
+          <div class="data-project__intro">
+            <div><p class="meta">API · Raw-данные · Docker</p><h4 id="vacancies-title">Рынок data-вакансий</h4></div>
+            <p>Делаю пайплайн для изучения рынка data-вакансий. Сейчас готовы окружение в Docker и решения по запросам к API, пагинации и составу raw-данных.</p>
+            <span class="tag tag--wip">В разработке</span>
+          </div>
+          <div class="data-project__actions">
+            <details class="disclosure data-project__details">
+              <summary><span class="when-closed">Ход работы</span><span class="when-open">Свернуть разбор</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+              <div class="disclosure__body decisions">
+                <div><h5>Задача</h5><p>Сохранять ежедневные снимки вакансий, чтобы изучать требования к специалистам и изменения рынка во времени.</p></div>
+                <div><h5>Уже сделано</h5><p>Подготовил среду и Docker-окружение. Определил поисковые запросы, работу с пагинацией API и поля, которые нужно сохранять в raw.</p></div>
+                <div><h5>Дальше</h5><p>Регулярная загрузка снимков, обработка данных и аналитические модели. На проекте планирую осваивать dbt и Airflow.</p></div>
+              </div>
+            </details>
+            <a class="text-link data-project__repo" href="https://github.com/withapoll/vacancies-market" target="_blank" rel="noopener" aria-label="Код проекта рынка data-вакансий на GitHub">Код на GitHub</a>
+          </div>
+        </article>
+
+        <article class="data-project" aria-labelledby="fsd-title">
+          <div class="data-project__intro">
+            <div><p class="meta">nuScenes · nuPlan</p><h4 id="fsd-title">FSD Data Platform</h4></div>
+            <p>Прорабатываю платформу обработки данных для сценариев автономного вождения. Планирую работать с открытыми датасетами nuScenes и nuPlan.</p>
+            <span class="tag">Исследование</span>
+          </div>
+          <details class="disclosure">
+            <summary><span class="when-closed">Что исследую</span><span class="when-open">Свернуть разбор</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <div class="disclosure__body decisions">
+              <div><h5>Вопрос</h5><p>Как организовать путь от сенсорных данных до анализа сценариев и отбора сложных случаев для дальнейшей работы.</p></div>
+              <div><h5>Направления</h5><p>Загрузка и нормализация данных, сценарная аналитика, проверки качества и отбор hard cases.</p></div>
+              <div><h5>Состояние</h5><p>Исследую подходы и прорабатываю архитектуру. Реализация пока впереди.</p></div>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">CoffeeChain Data Platform</h3>
-              <p class="card__meta"><span class="tag tag--wip">в работе</span><span>2026</span><span>Python · PostgreSQL</span></p>
-              <p class="card__note">
-                MVP платформы данных для сети кофеен поверх схемы CRM DoubleB:
-                батч-загрузка, трансформации, аналитическая модель.
-              </p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="services-title">С какими задачами помогаю</h2><p>Можно прийти с идеей, готовым MVP или вопросом о данных. Разберём задачу и определим, что стоит делать дальше.</p></div>
+        <div class="services__grid">
+          <article class="service">
+            <h3>Разобрать идею</h3>
+            <div class="service__copy">
+            <p class="service__situation">Есть идея продукта, но непонятно, кому он нужен и что проверять первым.</p>
+            <p>Разбираю аудиторию, её задачи, альтернативы и отличие предложения. Помогаю сформулировать гипотезы спроса и подобрать способы их проверки.</p>
             </div>
-          </a>
-        </li>
-        -->
+            <div class="service__outcome">
+            <div class="service__result"><h4>На выходе</h4><p>Выводы по концепции, основные риски и план проверки гипотез.</p></div>
+            <a class="text-link" href="https://t.me/amlrds" target="_blank" rel="noopener">Обсудить идею</a>
+            </div>
+          </article>
+          <article class="service">
+            <h3>Разобрать MVP<br class="desktop-break" /> перед запуском</h3>
+            <div class="service__copy">
+            <p class="service__situation">Продукт уже можно попробовать. Нужно понять, что исправить перед запуском.</p>
+            <p>Прохожу основной пользовательский сценарий, разбираю предложение, сравниваю с альтернативами и ищу препятствия для первого использования.</p>
+            </div>
+            <div class="service__outcome">
+            <div class="service__result"><h4>На выходе</h4><p>Изменения с примерами и приоритетами: что исправить, проверить на пользователях или отложить.</p></div>
+            <a class="text-link" href="https://t.me/amlrds" target="_blank" rel="noopener">Обсудить MVP</a>
+            </div>
+          </article>
+          <article class="service">
+            <h3>Определить, какие данные нужны продукту</h3>
+            <div class="service__copy">
+            <p class="service__situation">Есть цели продукта, но непонятно, что измерять и как использовать данные.</p>
+            <p>Разбираю решения, которые нужно принимать, и связываю их с вопросами, показателями и источниками данных.</p>
+            </div>
+            <div class="service__outcome">
+            <div class="service__result"><h4>На выходе</h4><p>Схема «цель → вопрос → показатель → данные → действие», требования к сбору и первые задачи.</p></div>
+            <a class="text-link" href="https://t.me/amlrds" target="_blank" rel="noopener">Обсудить задачу с данными</a>
+            </div>
+          </article>
+        </div>
+        <details class="disclosure process">
+          <summary><span>Как проходит разбор</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+          <div class="disclosure__body">
+            <ol class="process__steps"><li>Вы присылаете проект, свой вопрос и имеющиеся материалы.</li><li>Уточняем задачу, при необходимости на созвоне, и согласуем объём работы.</li><li>Я провожу разбор и передаю документ с выводами и рекомендациями.</li></ol>
+            <p>По договорённости подготовлю презентацию и представлю результаты вашей команде с обсуждением выводов.</p>
+            <p class="detail-note">Стоимость и сроки определяем после знакомства с задачей и материалами. Исследование аудитории, проверки спроса и техническую реализацию согласуем по объёму отдельно.</p>
+          </div>
+        </details>
+        <div class="collaboration">
+          <div><h3>Дизайн сайтов и интерфейсов</h3><p>Проектирую лендинги, промостраницы и персональные сайты в Figma. Делаю дизайн мобильных приложений и мини-приложений для Telegram и VK. Для подходящих веб-задач могу собрать сайт на Tilda.</p><div class="inline-actions"><a class="text-link" href="#cases">Посмотреть дизайн-кейсы</a><a class="text-link" href="https://t.me/amlrds" target="_blank" rel="noopener">Обсудить дизайн</a></div></div>
+          <div><h3>Подключиться к реализации</h3><p>Могу подключиться к фронтенду или собрать сайт без конструктора. Возможность участия зависит от задачи и текущей загрузки. Если нужен бэкенд и полноценное веб-приложение, обсуждаем состав команды.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="cases" aria-labelledby="cases-title">
+      <div class="section-head"><h2 id="cases-title">От задачи к решению</h2><p>Коммерческие работы и разборы: с чем пришли, что я сделал и какой результат передал.</p></div>
+      <div class="featured-cases">
+        <article class="work-card" aria-labelledby="onboarding-title">
+          <a class="work-card__media" href="https://neiroseti.ai/onboarding" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/work/onboarding.webp" alt="" width="1200" height="629" loading="lazy" /></a>
+          <p class="meta">Идея · UX/UI · Реализация</p>
+          <h3 id="onboarding-title">Онбординг сотрудников Neiroseti</h3>
+          <p class="work-card__description">Придумал и реализовал онбординг по запросу HR: собрал подготовку документов и знакомство с продуктом компании в один сценарий. Им пользовались новые сотрудники.</p>
+          <details class="disclosure">
+            <summary><span class="when-closed">Задача и результат</span><span class="when-open">Свернуть кейс</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <div class="disclosure__body case-story">
+              <div><h4>Задача</h4><p>HR приходилось лично собирать документы у новых сотрудников. Новички также недостаточно знакомились с продуктом компании.</p></div>
+              <div><h4>Работа</h4><p>Предложил единый сценарий, подготовил содержание и дизайн, реализовал страницу. Добавил практическое задание с демоверсией продукта.</p></div>
+              <div><h4>Результат</h4><p>Новые сотрудники использовали онбординг. Задача HR по сбору документов была решена, сотрудники знакомились с продуктом во время адаптации.</p></div>
+              <p class="detail-note">Также участвовал в дизайне отдельных частей <a class="text-link" href="https://neiroseti.ai/" target="_blank" rel="noopener">корпоративного сайта Neiroseti</a> в составе команды.</p>
+            </div>
+          </details>
+          <a class="text-link work-card__source" href="https://neiroseti.ai/onboarding" target="_blank" rel="noopener">Посмотреть онбординг</a>
+        </article>
+        <article class="work-card" aria-labelledby="itpark-title">
+          <a class="work-card__media work-card__media--school" href="https://www.figma.com/design/leHMYAX0lQJ5A2UcLzsYNB/IT-Park-Website?node-id=34-3835" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/work/itpark-course.webp" alt="" width="1200" height="669" loading="lazy" /></a>
+          <p class="meta">Коммерческий проект · UX/UI · Figma</p>
+          <h3 id="itpark-title">IT-Парк: редизайн страниц школы</h3>
+          <p class="work-card__description">Обновил дизайн всех страниц курсов. Разобрал исходные экраны, переработал подачу информации и подготовил новые макеты в Figma.</p>
+          <details class="disclosure">
+            <summary><span class="when-closed">Задача и результат</span><span class="when-open">Свернуть кейс</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <div class="disclosure__body case-story">
+              <div><h4>Задача</h4><p>Упорядочить содержание страниц школы, сделать визуальную иерархию последовательнее и согласовать оформление элементов.</p></div>
+              <div><h4>Работа</h4><p>Разобрал проблемные блоки и подготовил сравнения до и после. Разделил длинный текст на смысловые части, переработал блоки преимуществ, отзывов и связи.</p></div>
+              <div><h4>Результат</h4><p>Обновлённые макеты главной и страниц курсов с пояснениями к изменениям.</p></div>
+            </div>
+          </details>
+          <a class="text-link work-card__source" href="https://www.figma.com/design/leHMYAX0lQJ5A2UcLzsYNB/IT-Park-Website?node-id=34-3835" target="_blank" rel="noopener">Смотреть макеты и разбор</a>
+        </article>
+      </div>
+      <div class="review-cases">
+        <article class="review-case" aria-labelledby="python-title">
+          <p class="meta">Клиентский разбор · Документ</p><h3 id="python-title">Курс Python перед платным запуском</h3>
+          <p>Разобрал учебный путь, предложение и готовность курса к платному запуску. Подготовил документ с приоритетами и планом первой платной группы.</p>
+          <details class="disclosure">
+            <summary><span class="when-closed">Что разбирал</span><span class="when-open">Свернуть кейс</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <div class="disclosure__body case-story">
+              <div><h4>Запрос</h4><p>Преподаватель создал курс для своих учеников и хотел начать продавать доступ. Нужно было понять, что доработать и как объяснить ценность курса.</p></div>
+              <div><h4>Рекомендации</h4><p>Открыть полноценный пробный урок, понятно описать условия доступа и начать с небольшой платной группы. Смотреть, где ученики застревают и могут ли самостоятельно решить новую задачу.</p></div>
+              <div><h4>Результат</h4><p>Передал документ с разбором, приоритетами и планом запуска. Клиент остался доволен обратной связью.</p></div>
+            </div>
+          </details>
+        </article>
+        <article class="review-case" aria-labelledby="ai-title">
+          <p class="meta">Конфиденциальный проект · Клиентский разбор</p><h3 id="ai-title">Разбор концепции AI-продукта</h3>
+          <p>Разобрал концепцию сервиса генерации контента, предполагаемую аудиторию и конкурентное окружение. Передал команде риски и рекомендации по уточнению концепции.</p>
+          <details class="disclosure">
+            <summary><span class="when-closed">Что разбирал</span><span class="when-open">Свернуть кейс</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <div class="disclosure__body case-story">
+              <div><h4>Работа</h4><p>Обсудил проект с командой, изучил конкурентов, предполагаемую аудиторию и пользовательские сценарии. Проверил, насколько предоставленные рыночные данные обосновывают выбранное направление.</p></div>
+              <div><h4>Выводы</h4><p>Рекомендовал уточнить целевой сегмент и отличие продукта от альтернатив. Предложил рассмотреть сценарии редактирования контента и B2B-направление как гипотезы для проверки.</p></div>
+              <div><h4>Результат</h4><p>Провёл обсуждение с командой и передал аналитический документ с выводами и рекомендациями.</p></div>
+            </div>
+          </details>
+        </article>
+      </div>
+      <div class="subsection-head"><h3>Другие работы</h3></div>
+      <ul class="other-work">
+        <li><a class="other-work__link" href="https://vc.ru/design/2228456-inlink-prilozhenie-dlya-trekinga-ustroystv" target="_blank" rel="noopener"><img src="assets/work/inlink.webp" srcset="assets/work/inlink.webp 640w, assets/work/inlink-1600.webp 1600w" sizes="(max-width: 720px) calc(100vw - clamp(2.5rem, 8vw, 7rem)), (max-width: 76rem) calc((100vw - clamp(2.5rem, 8vw, 7rem) - 2rem) / 2), 34rem" alt="" width="640" height="428" loading="lazy" /><div><h4>inLink</h4><p>Самостоятельный дизайн-концепт приложения для поиска устройств.</p><span class="meta">Мобильный UX/UI · Дизайн-кейс</span></div></a></li>
+        <li><a class="other-work__link" href="https://vc.ru/services/1604757-kak-my-pridumyvali-koncepciyu-molodezhnoi-podpiski-dlya-alfa-banka-i-popali-v-top-30-alfa-case-camp" target="_blank" rel="noopener"><img src="assets/work/alfa-case.webp" srcset="assets/work/alfa-case.webp 640w, assets/work/alfa-case-1600.webp 1600w" sizes="(max-width: 720px) calc(100vw - clamp(2.5rem, 8vw, 7rem)), (max-width: 76rem) calc((100vw - clamp(2.5rem, 8vw, 7rem) - 2rem) / 2), 34rem" alt="" width="640" height="390" loading="lazy" /><div><h4>Alfa Case Camp</h4><p>В команде разработали концепцию молодёжной банковской подписки.</p><span class="meta">Кейс-чемпионат · Топ-30 из 350 команд</span></div></a></li>
       </ul>
+      <details class="disclosure more-work">
+        <summary><span>Ещё работы</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+        <ul class="disclosure__body archive">
+          <li><a href="https://github.com/withapoll/doubleB-CRM" target="_blank" rel="noopener"><h4>DoubleB CRM</h4><p>Дипломный проект на Vue и Supabase: товары, заказы, сотрудники и аналитика.</p><span class="meta">Код проекта</span></a></li>
+          <li><a href="https://dprofile.ru/case/142589/calendar" target="_blank" rel="noopener"><h4>.Calendar</h4><p>UI-концепт календаря в светлой и тёмной темах, вдохновлённый эстетикой Nothing.</p><span class="meta">Макеты</span></a></li>
+          <li><a href="https://vc.ru/design/653295-umnoe-prilozhenie-dlya-umnogo-doma-onehome-dizain-keis-s-hakatona" target="_blank" rel="noopener"><h4>OneHome</h4><p>Дизайн приложения умного дома в рамках командного хакатона.</p><span class="meta">Дизайн-кейс</span></a></li>
+          <li><a href="https://vc.ru/design/470947-redizain-rustore-chto-ne-tak-s-dizainom-rossiiskogo-magazina-prilozhenii-ot-komandy-vk" target="_blank" rel="noopener"><h4>RuStore</h4><p>Самостоятельный разбор бета-версии 2022 года и концепция редизайна.</p><span class="meta">Статья</span></a></li>
+        </ul>
+      </details>
+      <aside class="talk" aria-labelledby="talk-title"><div><p class="meta">Рассказываю о работе</p><h3 id="talk-title">Выступление на конференции IT-Парк</h3></div><a class="text-link" href="https://vkvideo.ru/playlist/-58525095_34/video-58525095_456240185?linked=1" target="_blank" rel="noopener">Смотреть выступление</a></aside>
     </section>
 
-    <!-- ─────────────────── EARLIER: продукт и дизайн ─────────────────── -->
-    <section class="work work--earlier wrap" id="earlier" aria-labelledby="earlier-title">
-      <div class="section-head reveal">
-        <span class="section-index" aria-hidden="true">02</span>
-        <h2 class="section-title" id="earlier-title">Раньше: продукт и дизайн</h2>
-        <p class="section-sub">
-          Кейсы, статьи и выступление. Отсюда у меня понимание, зачем данные
-          продукту. Остальные дизайн-работы лежат
-          <a href="https://dprofile.ru/amlrd" target="_blank" rel="noopener">на Dprofile</a>.
-        </p>
-      </div>
-
-      <!-- Табы-фильтр отключены: в блоке шесть карточек, фильтровать их незачем.
-           Чтобы вернуть, раскомментируй. main.js подхватит их сам и будет
-           фильтровать карточки внутри #work-grid.
-      <div class="tabs reveal" role="tablist" aria-label="Фильтр работ">
-        <span class="tabs__indicator" aria-hidden="true"></span>
-        <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">Всё</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="recent">Недавно</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="articles">Статьи</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="projects">Проекты</button>
-      </div>
-      -->
-
-      <!-- grid--compact делает из тех же карточек компактные строки с маленьким превью.
-           Убери этот класс, и карточки снова станут большими. -->
-      <ul class="grid grid--compact" id="work-grid">
-        <li class="card reveal" data-type="projects">
-          <a class="card__link" href="https://dprofile.ru/case/142589/calendar" aria-label="Проект: .Calendar">
-            <div class="card__media">
-              <img src="https://cdn.dprofile.ru/public/1585/142589/acd14ae6992920a401604259967ec5ef19c36fd6.png" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">.Calendar</h3>
-              <p class="card__meta"><span>2025</span><span>Product Design</span></p>
-            </div>
-          </a>
-        </li>
-
-        <!-- ───────────────────────── recent ───────────────────────── -->
-        <li class="card reveal" data-type="recent">
-          <a class="card__link" href="https://vkvideo.ru/playlist/-58525095_34/video-58525095_456240185?linked=1" aria-label="Выступление на конференции IT-Park">
-            <div class="card__media">
-              <img src="https://sun9-54.vkuserphoto.ru/s/v1/ig2/opECCPwbw3Y_ALsyv7LEQNr6c4EkBpYj51P8lrnH2s8em4P7nKe6IoNz5J5wcsBuA8CdTZ2xA162CwFIcBV4abDf.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1201x1201&from=bu&u=Viy41dpi7AxGPK9LJyRBXrik_Hm2Kq1rDDKRpd2KOWU&cs=640x0" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Выступление на конференции IT-Park</h3>
-              <p class="card__meta"><span>2025</span><span>Conference</span></p>
-            </div>
-          </a>
-        </li>
-        <!-- <li class="card reveal" data-type="recent">
-          <a class="card__link" href="#" aria-label="Хакатон">
-            <div class="card__media">
-              <img src="https://picsum.photos/seed/amlrd-hack/720/540" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Инженерный хакатон</h3>
-              <p class="card__meta"><span>2024</span><span>1 место</span></p>
-            </div>
-          </a>
-        </li> -->
-
-        <!-- ───────────────────────── articles ───────────────────────── -->
-
-        <li class="card reveal" data-type="articles">
-          <a class="card__link" href="https://vc.ru/design/2228456-inlink-prilozhenie-dlya-trekinga-ustroystv" aria-label="Статья: InLink">
-            <div class="card__media">
-              <img src="https://leonardo.osnova.io/97d1b1f9-873b-5e5c-b3e2-b2c7cf00e00b/-/scale_crop/1184x/-/format/webp/" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">inLink. Дизайним приложение для трекинга устройств</h3>
-              <p class="card__meta"><span>Статья</span><span>Mobile App Design</span><span>5 мин</span></p>
-            </div>
-          </a>
-        </li>
-        <li class="card reveal" data-type="articles">
-          <a class="card__link" href="https://vc.ru/services/1604757-kak-my-pridumyvali-koncepciyu-molodezhnoi-podpiski-dlya-alfa-banka-i-popali-v-top-30-alfa-case-camp" aria-label="Статья: Alfa Case">
-            <div class="card__media">
-              <img src="https://leonardo.osnova.io/3884e982-cc22-5cba-83bd-d9e70ce3c08f/-/scale_crop/1184x/-/format/webp/" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Alfa Case Camp</h3>
-              <p class="card__meta"><span>Статья</span><span>Product Research</span><span>7 мин</span></p>
-            </div>
-          </a>
-        </li>
-        <li class="card reveal" data-type="articles">
-          <a class="card__link" href="https://vc.ru/design/653295-umnoe-prilozhenie-dlya-umnogo-doma-onehome-dizain-keis-s-hakatona" aria-label="Статья о продукте OneHome">
-            <div class="card__media">
-              <img src="https://leonardo.osnova.io/6045e6bf-7af1-5152-88f9-004c282a5f19/-/scale_crop/1184x/-/format/webp/" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Умное приложение для Умного Дома. OneHome — дизайн-кейс с хакатона</h3>
-              <p class="card__meta"><span>Статья</span><span>Product</span><span>5 мин</span></p>
-            </div>
-          </a>
-        </li>
-        <li class="card reveal" data-type="articles">
-          <a class="card__link" href="https://vc.ru/design/470947-redizain-rustore-chto-ne-tak-s-dizainom-rossiiskogo-magazina-prilozhenii-ot-komandy-vk" aria-label="Статья: Редизайн RuStore">
-            <div class="card__media">
-              <img src="https://leonardo.osnova.io/20ae70dc-044a-5b68-aef1-5898311491a7/-/scale_crop/1184x/-/format/webp/" alt="" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Редизайн RuStore. Что не так с дизайном российского магазина приложений от команды VK?</h3>
-              <p class="card__meta"><span>Статья</span><span>Product Redesign</span><span>8 мин</span></p>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ───────────────────────── STACK ───────────────────────── -->
-    <section class="stack wrap" id="stack" aria-labelledby="stack-title">
-      <div class="section-head reveal">
-        <!-- <span class="section-index" aria-hidden="true">02</span> -->
-        <span class="section-index" aria-hidden="true">03</span>
-        <h2 class="section-title" id="stack-title">Стек</h2>
-        <p class="section-sub">Чем работаю каждый день — и что осваиваю прямо сейчас.</p>
-      </div>
-
-      <!-- Старый порядок: Дизайн → Frontend → Backend и данные → Учу сейчас
-      <div class="stack__groups">
-        <div class="stack__group reveal">
-          <h3>Дизайн</h3>
-          <ul><li>Исследование рынка и аудитории</li><li>UX-исследование</li><li>UI</li><li>Прототипирование</li><li>Дизайн-системы</li></ul>
-        </div>
-        <div class="stack__group reveal">
-          <h3>Frontend</h3>
-          <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Vue.js</li><li>React.js</li></ul>
-        </div>
-        <div class="stack__group reveal">
-          <h3>Backend и данные</h3>
-          <ul><li>Python</li><li>PostgreSQL</li><li>Supabase</li><li>REST API</li><li>SQL</li></ul>
-        </div>
-        <div class="stack__group stack__group--focus reveal">
-          <h3>Учу сейчас <span class="stack__tag">data engineering</span></h3>
-          <ul><li>Apache Airflow</li><li>dbt</li><li>Моделирование хранилищ</li></ul>
-        </div>
-      </div>
-      -->
-      <div class="stack__groups">
-        <div class="stack__group stack__group--focus reveal">
-          <h3>Данные</h3>
-          <ul><li>Python</li><li>SQL: оконные функции, витрины</li><li>PostgreSQL</li><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>pytest</li></ul>
-        </div>
-        <div class="stack__group stack__group--learning reveal">
-          <h3>Изучаю</h3>
-          <ul><li>Apache Airflow</li><li>dbt</li><li>Моделирование хранилищ</li></ul>
-        </div>
-        <div class="stack__group reveal">
-          <h3>Продукт и фронтенд</h3>
-          <ul><li>TypeScript</li><li>Vue</li><li>React</li><li>REST API</li></ul>
-        </div>
-        <div class="stack__group reveal">
-          <h3>Дизайн</h3>
-          <ul><li>UX-исследования, прототипирование, Figma</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────────────────── CONTACT ───────────────────────── -->
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-      <div class="contact__inner reveal">
-        <p class="contact__eyebrow"><span class="dot dot--live" aria-hidden="true"></span>Открыт к предложениям</p>
-        <h2 class="contact__title" id="contact-title">Давайте сделаем<br />хороший продукт.</h2>
-        <!-- <p class="contact__lead">Ищу команду, где дизайн и разработка не живут в разных мирах. Напишите, обсудим.</p> -->
-        <p class="contact__lead">Ищу позицию Junior Data Engineer или стажировку в продуктовой команде. Напишите, обсудим.</p>
-        <!-- <p class="contact__sub">Делаю лендинги, веб-приложения и продуктовый дизайн под ключ.</p> -->
-        <!-- <div class="contact__actions">
-          <a class="btn btn--primary" href="https://t.me/amlrds" target="_blank" rel="noopener">Telegram · @amlrds</a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/withapoll/" target="_blank" rel="noopener">LinkedIn</a>
-        </div> -->
-        <div class="contact__actions">
-          <a class="btn btn--primary" href="https://t.me/amlrds" target="_blank" rel="noopener">Telegram · @amlrds</a>
-          <!-- TODO: подставь в href ссылку на PDF резюме (сейчас заглушка "#") -->
-          <a class="btn btn--ghost" href="#" data-todo="resume">Скачать резюме</a>
-          <a class="btn btn--ghost" href="mailto:drew7@vk.com">drew7@vk.com</a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/withapoll/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
+      <div class="contact__inner"><h2 id="contact-title">Давайте разберём<br />вашу задачу.</h2><p>Можно прийти с идеей, работающим продуктом или задачей на интерфейс. Обсудим, где я могу помочь.</p><div class="contact__actions"><a class="btn btn--primary" href="https://t.me/amlrds" target="_blank" rel="noopener">Обсудить задачу</a><a class="text-link" href="mailto:drew7@vk.com">drew7@vk.com</a></div></div>
     </section>
   </main>
-
-  <!-- ───────────────────────── FOOTER ───────────────────────── -->
-  <footer class="footer">
-    <div class="wrap">
-      <!-- <p class="footer__awards">
-        <span class="footer__awards-label">Награды</span>
-        Инженерный хакатон СТАНКИН — 1 место · Alfa Case Camp — топ-30/350 ·
-        CUP Moscow — топ-15%
-      </p> -->
-      <!-- TODO: сверь формулировки с резюме. Про полуфинал Яндекс Рекламы я знаю
-           только сам факт, точного названия чемпионата и года у меня нет. -->
-      <p class="footer__awards">
-        <span class="footer__awards-label">Награды</span>
-        Инженерный хакатон СТАНКИН: 1 место · Alfa Case Camp, ВШЭ × SBS:
-        полуфинал, топ-30 из 350 · Яндекс&nbsp;Реклама: полуфинал ·
-        CUP&nbsp;Moscow: топ-15%
-      </p>
-      <div class="footer__inner">
-        <a class="wordmark wordmark--sm" href="#top">AMLRD</a>
-        <nav class="footer__links" aria-label="Профили в подвале">
-          <a href="https://github.com/withapoll" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://t.me/amlrds" target="_blank" rel="noopener">Telegram</a>
-          <a href="https://www.linkedin.com/in/withapoll/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="mailto:drew7@vk.com">drew7@vk.com</a>
-          <!-- Dprofile переехал в блок «Раньше: продукт и дизайн» -->
-          <!-- <a href="https://dprofile.ru/amlrd" target="_blank" rel="noopener">Dprofile</a> -->
-        </nav>
-        <!-- <p class="footer__copy">© <span id="year">2025</span> amlrd</p> -->
-        <p class="footer__copy">© <span id="year">2026</span> amlrd</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js"></script>
+  <footer class="footer wrap"><a class="wordmark wordmark--sm" href="#top">AMLRD</a><nav aria-label="Профили в подвале"><a href="https://github.com/withapoll" target="_blank" rel="noopener">GitHub</a><a href="https://dprofile.ru/amlrd" target="_blank" rel="noopener">Dprofile</a><a href="https://www.linkedin.com/in/withapoll/" target="_blank" rel="noopener">LinkedIn</a></nav><p>© <span id="year">2026</span> amlrd</p></footer>
 </body>
 </html>
